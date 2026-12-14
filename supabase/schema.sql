@@ -1,3 +1,5 @@
+grant usage on schema public to authenticated;
+
 create table if not exists public.tasks (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
