@@ -276,6 +276,11 @@ document.addEventListener("click", async (event) => {
       await loadWorkspace();
     }
     if (action === "edit-task") openTask(state.tasks.find((item) => item.id === id));
+    if (action === "delete-task" && confirm("Delete this task?")) {
+      await api("/api/tasks/" + id, { method: "DELETE" });
+      await loadWorkspace();
+      toast("Task deleted.");
+    }
     if (action === "edit-plan") openPlan(state.plans.find((item) => item.id === id));
     if (action === "delete-plan" && confirm("Delete this plan?")) {
       await api("/api/plans/" + id, { method: "DELETE" });
