@@ -1,5 +1,4 @@
 const express = require("express");
-const path = require("path");
 const { createClient } = require("@supabase/supabase-js");
 
 const app = express();
@@ -196,11 +195,8 @@ app.delete("/api/plans/:id", authenticate, async (req, res) => {
   res.status(204).end();
 });
 
-app.use(express.static(path.join(__dirname, "public")));
-
-app.use((req, res, next) => {
-  if (req.method !== "GET") return next();
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+app.use((req, res) => {
+  res.status(404).json({ error: "Not found." });
 });
 
 if (require.main === module) {
