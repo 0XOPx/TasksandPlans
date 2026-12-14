@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Organize your tasks and plans in one place.">
+  <title>TasksandPlans</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main id="auth-view" class="auth-layout">
+    <section class="auth-card">
+      <a class="brand" href="/">Tasks<span>and</span>Plans</a>
+      <p class="muted">Your tasks. Your plans. One place.</p>
+      <div class="auth-tabs">
+        <button class="tab active" id="login-tab" type="button">Log in</button>
+        <button class="tab" id="signup-tab" type="button">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label for="auth-email">Email</label>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="auth-password">Password</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+        <button class="primary full" id="auth-submit" type="submit">Log in</button>
+      </form>
+      <p id="auth-message" class="message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-layout hidden">
+    <aside class="sidebar">
+      <a class="brand" href="/">Tasks<span>and</span>Plans</a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+      <button class="nav-link" data-view="tasks"><span>✓</span> Tasks</button>
+      <button class="nav-link" data-view="plans"><span>▦</span> Plans</button>
+      <div class="sidebar-bottom">
+        <div class="user-info"><div class="avatar" id="user-avatar">U</div><div class="user-email" id="user-email"></div></div>
+        <button class="nav-link signout" id="signout-button">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">PERSONAL WORKSPACE</p><h1 id="page-title">Overview</h1></div>
+        <div class="topbar-actions"><button class="secondary" id="quick-task">＋ New task</button><button class="primary" id="quick-plan">＋ New plan</button></div>
+      </header>
+
+      <section id="overview-view" class="view">
+        <div class="welcome"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Make today count.</h2><p class="muted">Keep track of what matters and what comes next.</p></div><div class="welcome-mark">✦</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">✓</span><p>Total tasks</p><strong id="stat-total">0</strong><small>All your tasks</small></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><p>Completed</p><strong id="stat-completed">0</strong><small>Tasks finished</small></article>
+          <article class="stat-card"><span class="stat-icon orange">◷</span><p>Pending</p><strong id="stat-pending">0</strong><small>Still to do</small></article>
+          <article class="stat-card"><span class="stat-icon purple">▦</span><p>Active plans</p><strong id="stat-plans">0</strong><small>Plans in progress</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-heading"><div><h3>Recent tasks</h3><p class="muted">Your latest work</p></div><button class="text-button" data-view="tasks">View all →</button></div><div id="recent-tasks" class="item-list"></div></section>
+          <section class="panel"><div class="panel-heading"><div><h3>Upcoming plans</h3><p class="muted">What you have planned</p></div><button class="text-button" data-view="plans">View all →</button></div><div id="upcoming-plans" class="item-list"></div></section>
+        </div>
+      </section>
+
+      <section id="tasks-view" class="view hidden">
+        <div class="section-heading"><div><h2>Your tasks</h2><p class="muted">Create, organize and complete your tasks.</p></div><button class="primary" id="add-task">＋ Add task</button></div>
+        <div class="toolbar"><input id="task-search" type="search" placeholder="Search tasks..."><select id="task-filter"><option value="all">All tasks</option><option value="open">Pending</option><option value="completed">Completed</option></select></div>
+        <div id="tasks-list" class="item-list panel"></div>
+      </section>
+
+      <section id="plans-view" class="view hidden">
+        <div class="section-heading"><div><h2>Your plans</h2><p class="muted">Give your bigger goals a timeline.</p></div><button class="primary" id="add-plan">＋ Add plan</button></div>
+        <div class="toolbar"><input id="plan-search" type="search" placeholder="Search plans..."><select id="plan-filter"><option value="all">All plans</option><option value="planned">Planned</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></div>
+        <div id="plans-list" class="plans-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="editor-dialog">
+    <form id="task-form" class="editor-form">
+      <div class="dialog-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="task-dialog-title">New task</h2></div><button class="close-button" type="button" data-close="task-dialog">×</button></div>
+      <input id="task-id" type="hidden">
+      <label for="task-title">Title</label><input id="task-title" maxlength="120" required placeholder="What needs to get done?">
+      <label for="task-description">Description</label><textarea id="task-description" maxlength="2000" rows="3" placeholder="Add some details..."></textarea>
+      <div class="form-row"><div><label for="task-due">Due date</label><input id="task-due" type="date"></div><div><label for="task-priority">Priority</label><select id="task-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div></div>
+      <p id="task-error" class="message"></p><div class="dialog-actions"><button class="secondary" type="button" data-close="task-dialog">Cancel</button><button class="primary" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="plan-dialog" class="editor-dialog">
+    <form id="plan-form" class="editor-form">
+      <div class="dialog-heading"><div><p class="eyebrow">PLAN DETAILS</p><h2 id="plan-dialog-title">New plan</h2></div><button class="close-button" type="button" data-close="plan-dialog">×</button></div>
+      <input id="plan-id" type="hidden">
+      <label for="plan-title">Title</label><input id="plan-title" maxlength="120" required placeholder="What are you planning?">
+      <label for="plan-description">Description</label><textarea id="plan-description" maxlength="3000" rows="3" placeholder="Describe your plan..."></textarea>
+      <div class="form-row"><div><label for="plan-start">Start date</label><input id="plan-start" type="date"></div><div><label for="plan-end">End date</label><input id="plan-end" type="date"></div></div>
+      <label for="plan-status">Status</label><select id="plan-status"><option value="planned">Planned</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select>
+      <p id="plan-error" class="message"></p><div class="dialog-actions"><button class="secondary" type="button" data-close="plan-dialog">Cancel</button><button class="primary" type="submit">Save plan</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
