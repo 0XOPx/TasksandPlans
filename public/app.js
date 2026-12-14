@@ -112,7 +112,7 @@ function renderWorkspace() {
 }
 
 function taskRow(task) {
-  return '<article class="task-row"><button class="check-button ' + (task.completed ? "checked" : "") + '" data-action="toggle-task" data-id="' + task.id + '" aria-label="Toggle task completion">' + (task.completed ? "✓" : "") + '</button><div class="item-main"><strong class="' + (task.completed ? "completed-text" : "") + '">' + escapeHtml(task.title) + '</strong><small>' + escapeHtml(task.due_date ? "Due " + formatDate(task.due_date) : "No due date") + '</small></div><span class="priority ' + task.priority + '">' + escapeHtml(task.priority) + '</span><button class="icon-button" data-action="edit-task" data-id="' + task.id + '" aria-label="Edit task">···</button></article>';
+  return '<article class="task-row"><button class="check-button ' + (task.completed ? "checked" : "") + '" data-action="toggle-task" data-id="' + task.id + '" aria-label="Toggle task completion">' + (task.completed ? "✓" : "") + '</button><div class="item-main"><strong class="' + (task.completed ? "completed-text" : "") + '">' + escapeHtml(task.title) + '</strong><small>' + escapeHtml(task.due_date ? "Due " + formatDate(task.due_date) : "No due date") + '</small></div><span class="priority ' + task.priority + '">' + escapeHtml(task.priority) + '</span><button class="icon-button" data-action="edit-task" data-id="' + task.id + '" aria-label="Edit task">···</button><button class="icon-button delete-icon" data-action="delete-task" data-id="' + task.id + '" aria-label="Delete task">×</button></article>';
 }
 
 function planRow(plan) {
