@@ -25,7 +25,8 @@ A personal task and planning dashboard built with Express.js, Supabase and Verce
 2. Open the SQL Editor.
 3. Run the contents of `supabase/schema.sql`.
 4. Open Authentication settings and disable email confirmation.
-5. Copy the Project URL and the publishable key. The legacy anon key is also supported.
+5. In the Data API settings, make sure the public schema and the tasks and plans tables are exposed. The SQL grants authenticated users access to the tables while Row Level Security restricts their rows.
+6. Copy the Project URL and the publishable key. The legacy anon key is also supported.
 
 Disabling email confirmation allows accounts to sign in immediately after signup. Use a strong password and keep your Supabase project protected.
 
